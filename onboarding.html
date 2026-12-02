@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to IMO Digital &amp; Data | Onboarding</title>
+<style>
+  :root{
+    --mars-blue:#0000A0;  --mars-light:#BFBFF1;
+    --kell-red:#F60B45;   --kell-light:#FFCFF1;
+    --wrig-blue:#009EEA;  --wrig-light:#CCEDFF;
+    --orange:#FF8B00;     --orange-light:#FFE8CC;   /* accent only */
+    --gray:#3C3C3C;       --muted:#6B6B7B;  --line:#ECECF5;
+    --font:"Mars Centra","Centra No2","Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:24px}
+  body{margin:0;background:#fff;color:var(--gray);font-family:var(--font);font-size:16px;line-height:1.5}
+  a{color:var(--mars-blue)}
+  h1,h2,h3{margin:0;color:var(--mars-blue);font-weight:800;line-height:1.15}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--wrig-blue);outline-offset:2px;border-radius:8px}
+
+  /* ---------- overall progress (sits under the hero text) ---------- */
+  .overall{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:420px;font-size:14px;font-weight:800;color:var(--mars-blue)}
+  .overall .track{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .overall .track i{display:block;height:100%;width:0;background:var(--wrig-blue);border-radius:99px;transition:width .4s}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:36px 0 24px}
+  .hero .wrap{position:relative;z-index:1}
+  .smile{position:absolute;right:-90px;top:-70px;width:420px;height:210px;border-radius:0 0 999px 999px;background:var(--wrig-light);transform:rotate(-12deg);z-index:0}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--kell-red)}
+  .hero h1{font-size:clamp(30px,4.4vw,46px);font-weight:900;margin:8px 0 10px}
+  .hero h1 span{color:var(--wrig-blue)}
+  .hero p{margin:0;font-size:18px;max-width:560px}
+
+  .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+
+  /* ---------- step tabs ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 18px}
+  .tab{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-family:inherit;text-align:left;color:var(--gray);transition:.2s}
+  .tab:hover{border-color:var(--mars-light)}
+  .tab .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--mars-light);color:var(--mars-blue)}
+  .tab b{display:block;font-size:15px;line-height:1.2;color:var(--mars-blue)}
+  .tab small{display:block;font-size:12px;color:var(--muted)}
+  .tab[aria-selected="true"]{background:var(--mars-blue);border-color:var(--mars-blue)}
+  .tab[aria-selected="true"] b{color:#fff}
+  .tab[aria-selected="true"] small{color:var(--mars-light)}
+  .tab[aria-selected="true"] .n{background:#fff;color:var(--mars-blue)}
+  .tab.done .n{background:var(--wrig-blue);color:#fff}
+
+  /* ---------- panel ---------- */
+  .panel{border:2px solid var(--line);border-radius:18px;padding:26px 28px 22px}
+  .panel-head h2{font-size:26px}
+  .panel-head p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .panel-head p b{color:var(--mars-blue)}
+  .panel-head p.intro{color:var(--gray);font-size:14.5px;margin-top:8px}
+  .list{margin:16px 0 0}
+
+  /* part headers inside a step */
+  .grp{margin:22px 0 4px;padding:14px 16px;background:var(--wrig-light);border-radius:14px}
+  .grp:first-child{margin-top:0}
+  .grp .eyebrow{font-size:11px}
+  .grp h3{font-size:19px;margin-top:2px}
+  .grp p{margin:4px 0 0;font-size:14.5px;color:var(--gray)}
+  .grp p.src{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .grp + .row, .viz + .row{border-top:0}
+
+  .row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:14px 8px;border-top:1px solid var(--line);border-radius:10px;transition:background .15s}
+  .row:hover{background:#FAFAFE}
+  .row input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin-top:1px;border:2px solid var(--mars-light);border-radius:50%;cursor:pointer;display:grid;place-items:center;background:#fff;transition:.2s}
+  .row input:checked{background:var(--wrig-blue);border-color:var(--wrig-blue)}
+  .row input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:14px;animation:pop .25s}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .row label{font-weight:800;color:var(--mars-blue);cursor:pointer}
+  .row .d{font-size:14.5px;color:var(--gray);margin-top:1px}
+  .row .note{font-size:14px;margin-top:6px;padding:8px 12px;border-left:3px solid var(--orange);background:#FFFAF3;border-radius:0 8px 8px 0}
+  .row .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+  /* links: Wrigley Blue text + matching underline; hover = color change only */
+  .row .links a{font-size:14px;font-weight:700;color:var(--wrig-blue);text-decoration:underline;text-decoration-color:var(--wrig-blue);text-decoration-thickness:2px;text-underline-offset:4px;border-radius:4px;padding:1px 2px;transition:color .15s, text-decoration-color .15s}
+  .row .links a:hover{color:var(--mars-blue);text-decoration-color:var(--mars-blue)}
+  .row .time{font-size:13px;color:var(--muted);white-space:nowrap;padding-top:2px}
+  .row.checked label{color:var(--muted);text-decoration:line-through}
+  .row.checked .d{color:var(--muted)}
+  .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:1px}
+  .pill.fun{background:var(--orange-light);color:#9A5200}
+  .pill.todo{background:var(--kell-light);color:#A00030}
+  .pill.priv{background:var(--mars-light);color:var(--mars-blue)}
+  .pill.legacy{background:var(--line);color:var(--gray)}
+
+  /* ---------- governance visuals ---------- */
+  .viz{margin:10px 0 6px;font-size:14px}
+  .tier{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;background:#fff}
+  .tier .t{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--kell-red);margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:var(--mars-light);color:var(--mars-blue);font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+  .chip.b{background:var(--wrig-light)}
+  .feed{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .feed > div{border-radius:12px;padding:10px 12px;background:#FAFAFE;border:1.5px solid var(--line)}
+  .feed > div.mine{background:var(--wrig-light);border-color:var(--wrig-blue)}
+  .feed b{display:block;color:var(--mars-blue);font-size:14px;line-height:1.2}
+  .feed small{display:block;font-size:11.5px;font-weight:800;color:var(--kell-red);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+  .feed ul{margin:6px 0 0;padding-left:16px;font-size:13px}
+  .esc{font-size:13px;color:var(--muted);margin:2px 2px 0}
+  .gates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .gate{border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+  .gate .g{width:28px;height:28px;border-radius:50%;background:var(--mars-blue);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:6px}
+  .gate b{display:block;color:var(--mars-blue);font-size:14px;line-height:1.2}
+  .gate .by{font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .gate .un{font-size:13px}
+  .phases{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:13px;font-weight:800;color:var(--mars-blue)}
+  .phases span.p{background:var(--mars-blue);color:#fff;border-radius:99px;padding:4px 12px}
+  .two{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .proc{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+  .proc .t{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--kell-red)}
+  .proc h4{margin:2px 0 6px;font-size:18px;color:var(--mars-blue)}
+  .proc p{margin:0 0 6px;font-size:13.5px}
+  .proc .who{font-size:12.5px;color:var(--muted)}
+  .proc.mine{border-color:var(--wrig-blue);background:#F6FBFF}
+  .lab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--kell-red);margin:10px 2px 6px}
+  .chips a.chip{text-decoration:underline;text-decoration-color:var(--wrig-blue);text-decoration-thickness:2px;text-underline-offset:3px}
+  .chips a.chip:hover{background:var(--mars-blue);color:#fff;text-decoration-color:#fff}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tbl th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--kell-red);padding:6px 8px;border-bottom:2px solid var(--line)}
+  .tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl td:first-child{font-weight:800;color:var(--mars-blue);white-space:nowrap}
+
+  /* team */
+  .team{margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+  .team h3{font-size:16px;margin-bottom:10px}
+  .people{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 24px}
+  .person{display:flex;gap:12px;align-items:center;padding:8px;border-radius:12px;text-decoration:none;color:var(--gray)}
+  .person:hover{background:#FAFAFE}
+  .person:hover b{text-decoration:underline;text-decoration-color:var(--wrig-blue);text-decoration-thickness:2px;text-underline-offset:3px}
+  .person b{display:block;color:var(--mars-blue);font-size:14.5px;line-height:1.2}
+  .person .role{display:block;font-size:12.5px;line-height:1.25;color:var(--muted)}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--mars-light);background:#fff;color:var(--mars-blue);font-family:inherit;font-weight:800;font-size:15px;padding:10px 20px;border-radius:99px;cursor:pointer;text-decoration:none;transition:.15s}
+  .btn:hover{border-color:var(--mars-blue)}
+  .btn.primary{background:var(--mars-blue);border-color:var(--mars-blue);color:#fff}
+  .btn.primary.ready{box-shadow:0 0 0 4px var(--wrig-light)}
+  .btn[hidden]{visibility:hidden;display:inline-flex}
+
+  /* ---------- academies ---------- */
+  .acad{padding:48px 0 40px}
+  .acad h2{font-size:clamp(26px,3.4vw,34px)}
+  .acad .sub{margin:8px 0 20px;max-width:620px;font-size:17px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{display:block;text-decoration:none;color:var(--gray);padding:22px;border-radius:18px;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,160,.14)}
+  .card .i{font-size:28px}
+  .card h3{margin:8px 0 4px;font-size:20px}
+  .card p{margin:0 0 12px;font-size:14.5px}
+  .card .go{font-weight:800;color:var(--mars-blue);font-size:14.5px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .c1{background:var(--mars-light)} .c2{background:var(--wrig-light)} .c3{background:var(--kell-light)} .c4{background:var(--orange-light)}
+  .more{margin:14px 2px 0;font-size:14px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .linkbtn{background:none;border:0;font:inherit;color:var(--mars-blue);text-decoration:underline;cursor:pointer;padding:0}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--mars-blue);color:#fff;padding:12px 20px;border-radius:99px;font-weight:800;font-size:14.5px;transition:transform .4s;z-index:50;box-shadow:0 12px 30px rgba(0,0,160,.3)}
+  .toast.show{transform:translate(-50%,0)}
+  .confetti{position:fixed;top:-12px;width:9px;height:13px;z-index:60;animation:fall 2.4s linear forwards;pointer-events:none}
+  @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+
+  @media(max-width:860px){
+    .tabs{grid-template-columns:repeat(2,1fr)}
+    .tab:last-child{grid-column:1 / -1}
+    .tab small{display:none}
+    .feed{grid-template-columns:repeat(2,1fr)}
+    .gates{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    .cards{grid-template-columns:1fr}
+    .people{grid-template-columns:1fr}
+    .panel{padding:20px 16px 16px}
+    .row{grid-template-columns:auto 1fr}
+    .row .time{display:none}
+    .overall{max-width:none}
+    .feed,.gates{grid-template-columns:1fr}
+    .tbl td:first-child{white-space:normal}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="smile" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">Onboarding</span>
+    <h1>Welcome to IMO Digital &amp; Data. <span>Let’s get you started.</span></h1>
+    <p>Four quick steps to get oriented, plus a Good to know section for later. Check things off as you go. We’ll remember where you left off.</p>
+    <div class="overall" aria-live="polite"><div class="track"><i id="bar"></i></div><span id="pct">0% complete</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" id="tabs" aria-label="Onboarding steps"></div>
+  <section class="panel" id="panel" role="tabpanel" aria-live="polite"></section>
+
+  <section class="acad" id="academies">
+    <span class="eyebrow">Next stop</span>
+    <h2>Role Academies</h2>
+    <p class="sub">Once you’ve got the basics, go deeper with a guide built for your role.</p>
+    <div class="cards">
+      <a class="card c1" href="https://team.effem.com/sites/imodigitaldatacoreteam/SitePages/Onboarding-PMs.aspx"><div class="i">⚙️</div><h3>Project Managers</h3><p>Plan, govern, and deliver across workstreams and regions.</p><span class="go">Enter the Academy →</span></a>
+      <a class="card c2" href="https://team.effem.com/sites/imodigitaldatacoreteam/SitePages/Onboarding-D%26A.aspx"><div class="i">📊</div><h3>Data &amp; Analytics</h3><p>Understand our data landscape and how your work powers decisions.</p><span class="go">Enter the Academy →</span></a>
+      <a class="card c3" href="https://team.effem.com/sites/imodigitaldatacoreteam/SitePages/Onboarding-Navigators.aspx"><div class="i">🌎</div><h3>Navigators</h3><p>Guide Associates through change and keep integration human-led.</p><span class="go">Enter the Academy →</span></a>
+      <a class="card c4" href="academy-cx-leaders.html"><div class="i">🧭</div><h3>Change Experience Leaders</h3><p>Go deep on how Change Experience works in IMO Digital &amp; Data, from our method to your first 30 days.</p><span class="go">Enter the Academy →</span></a>
+    </div>
+    <p class="more">More Academies are on the way.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="saveNote">💾 Progress is saved in this browser</span>
+    <button class="linkbtn" id="reset">Reset my progress</button>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   CONTENT: edit here. Keep task ids stable so saved progress
+   survives edits. A link written as [label, url, true] opens
+   in the same tab (internal jump or mailto).
+   Tasks with g:0 / g:1 ... are grouped under the step's "groups".
+   A group can carry viz:"gov" | "gates" | "cadence" to show a visual.
+   Use Mars (effem.com) addresses by default.
+   ========================================================= */
+const T = "https://team.effem.com";
+const L_DL = "https://marsprod.service-now.com/sp?id=sc_cat_item&sys_id=adceec9f37b3924454251f9543990ec9";
+const IMO_SITE = "https://team.effem.com/sites/MarsKellanovaIntegrationTeam";
+const SP_URL   = IMO_SITE + "/Shared%20Documents/Forms/AllItems.aspx";
+const REFLEX   = "https://team.effem.com/:p:/s/imodigitaldatacoreteam/IQDTX4rKvrxVQquNAvV2ZBHoAXLFWndfspAK0kDqdXy4MkM?e=Wy3q1l";
+const WELCOME  = "https://team.effem.com/sites/WelcomeHub";
+const LEARNING = "https://team.effem.com/sites/MarsSnackingIntegrationLearningHub";
+const CHANGELD = "https://team.effem.com/sites/ChangeLeadershipHub";
+const BETTER   = "https://team.effem.com/sites/BetterTogether";
+const ONBOARD_DECK = "https://team.effem.com/:p:/s/MarsKellanovaIntegrationTeam/IQBvDjpFR_M3R7PwahpmHukUAdB8N-uRzeMeRefFlpN4dQg?e=pkGfvw";
+
+/* Key Links (from the IMO Onboarding Guide, "Key Links" slide) */
+const L_IPLC     = "https://mckinsey.sharepoint.com/:p:/s/spe-int-yquvdl1f/IQBAzRgTdReAS7ZG_cxWDIwuAVqW5DpXaYaDicqhV_HMcSk";
+const L_DELIV    = IMO_SITE + "/Shared%20Documents/01%20IMO%20Teams/01%20Integration/00%20Cross%20IMO%20-%20All%20IMO%20WSLs/05%20Deliverables/01.%20Upcoming%20deliverables/Upcoming%20Deliverables.pptx?d=w8cc745777f3d414680d56149d2682990&csf=1&web=1&e=Dkr6HH";
+const L_MYIMO    = "https://www.myimo.com/client/dashboard/team/10008/team-home";
+const L_PMO      = IMO_SITE + "/Shared%20Documents/03%20All%20IMO%20%26%20IDT%20Teams/01%20All%20IMO%20and%20IDT%20Members%20%28incl.%20SMEs%29/02%20Meetings/01%20PMO%20Huddles?csf=1&web=1&e=sPMJVA";
+const L_1X1      = IMO_SITE + "/Shared%20Documents/03%20All%20IMO%20%26%20IDT%20Teams/02%20All%20WSLs%20and%20PMOs/02%20Meetings/07%201x1s%20with%20IMO?csf=1&web=1&e=ejfLeh";
+const L_WSL      = IMO_SITE + "/Shared%20Documents/03%20All%20IMO%20%26%20IDT%20Teams/02%20All%20WSLs%20and%20PMOs/02%20Meetings/01%20Weekly%20Meeting%20WSLs,%20PMOs?csf=1&web=1&e=eENEcw";
+const L_ROSTER   = IMO_SITE + "/Shared%20Documents/03%20All%20IMO%20%26%20IDT%20Teams/01%20All%20IMO%20and%20IDT%20Members%20%28incl.%20SMEs%29/01%20Resources%20%26%20Guidance/03%20Roster,%20roles%20%26%20responsibilities/IMO%20%26%20IDT%20Associate%20Roster.xlsx?d=w6271023a1bb14611bc7ea20f26003870&csf=1&web=1&e=bjJjcd";
+const L_HELPFUL  = IMO_SITE + "/Shared%20Documents/03%20All%20IMO%20%26%20IDT%20Teams/01%20All%20IMO%20and%20IDT%20Members%20%28incl.%20SMEs%29/01%20Resources%20%26%20Guidance/01%20Key%20Link%20Repository/Key%20Link%20Repository.xlsx?d=w40c268ab708a493da47152e9139bbc93&csf=1&web=1&e=rISOmH";
+/* From the same guide (iPLC gate meetings slide) */
+const PMXI = "https://team.effem.com/sites/marschange1/pmxi/SitePages/";
+const L_PMXI_HOME = PMXI + "Home.aspx";
+const L_PMXI_OV   = PMXI + "PMXi%20Overview.aspx";
+const L_PMXI_PG   = PMXI + "PMXi%20Process%20Guidance.aspx";
+const L_PMXI_ET   = PMXI + "D%26D%20Enabling%20Teams.aspx";
+const L_IPLCCAL  = IMO_SITE + "/Shared%20Documents/03%20All%20IMO%20%26%20IDT%20Teams/01%20All%20IMO%20and%20IDT%20Members%20%28incl.%20SMEs%29/06%20iPLC/05.%20Calendar/iPLC%20Meeting%20Calendar.xlsx?d=w4c6c4574b86f462dbf18631e558e208f&csf=1&web=1&e=fgreQq";
+
+const STEPS = [
+  { id:"m0", label:"Big picture", title:"The big picture",
+    outcome:"I understand the ambition behind the IMO and the role IMO Digital & Data plays in delivering it, and I know who to talk to and where to find what I need.",
+    groups:[
+      {eyebrow:"Part 1", title:"The big picture of the IMO", blurb:"Start with the why: the Mars and Kellanova integration, the ambition for Mars Snacking, and where the IMO fits."},
+      {eyebrow:"Part 2", title:"The role of IMO Digital & Data", blurb:"Now zoom in on our team: what we do, how we work together, and how to get connected."}
+    ],
+    tasks:[
+      {g:0, id:"m0a", t:"Say hello to Joanna Garcia", d:"Your first stop. Joanna is our IMO Digital & Data Organizational Effectiveness Lead and, unofficially, our Chief Culture Officer. (She’ll tell you that’s not a real title. We stand by it.) She can give you broader context on our culture and organization and help you understand the people and relationships behind the work. Expect a bright spot in your day.", time:"10 min",
+        links:[["Email Joanna","mailto:joanna.garcia@effem.com?subject=Hello%20from%20a%20new%20IMO%20Digital%20%26%20Data%20Associate",true],["Chat on Teams","https://teams.microsoft.com/l/chat/0/0?users=joanna.garcia@effem.com"]]},
+      {g:0, id:"m1a", t:"Use the Better Together Hub as a landing page", legacy:1, d:"A legacy asset that will eventually be sunset. Until then, it works as a landing page that points you to newer assets and hub sites.", time:"5 min",
+        note:"Don’t bookmark this one as a destination. Use it to find your way to newer assets and hubs, including the ones listed below, and expect it to change.",
+        links:[["Open the Better Together Hub",BETTER]]},
+      {g:0, id:"m0b", t:"Request access to the IMO-owned Mars Kellanova Integration SharePoint Site", d:"Start this early, since access can take a little while.", time:"10 min",
+        note:"We don’t own this site. It was in place before we closed, so you’ll likely run into old documentation and access issues, and only some folders are still actively maintained. Work with Timothy Scheel to get connected and to find out what’s current.",
+        links:[["Open the site",SP_URL],["Email Timothy Scheel","mailto:timothy.scheel@effem.com?subject=Mars%20Kellanova%20Integration%20SharePoint%20access",true]]},
+      {g:0, id:"m1b", t:"Visit the Welcome Hub", d:"The first stop in learning what the Future of Snacking really means: the combination of two historic legacies into a new culture with the best of both.", time:"10 min",
+        links:[["Open the Welcome Hub",WELCOME]]},
+      {g:0, id:"m1l", t:"Explore the Learning Hub", d:"All of the learnings and trainings you may need, divided into globally-, regionally-, and functionally-relevant trainings.", time:"10 min",
+        links:[["Open the Learning Hub",LEARNING]]},
+      {g:0, id:"m1k", t:"Check out the Change Leadership Hub", d:"Your learning space for building confidence and skills to lead effectively through a transformative change.", time:"10 min",
+        links:[["Open the Change Leadership Hub",CHANGELD]]},
+      {g:0, id:"m1x", t:"Review the IMO Onboarding Deck", d:"The broader integration story. Don’t worry about memorizing everything. The goal is to start absorbing the language, priorities, and structure.", time:"15 min",
+        note:"This deck is not ours. It is owned by the IMO, so use it for context and reach out to the IMO for questions about its content.",
+        links:[["Open the deck",ONBOARD_DECK]]},
+      {g:0, id:"m1z", t:"Read up on the Mars Snacking Ambition", d:"2026 Mars Snacking Senior Leaders Summit Summary Deck", time:"15 min",
+        links:[["Open the deck","https://team.effem.com/sites/MarsKellanovaIntegrationTeam/_layouts/15/Doc.aspx?sourcedoc=%7b0FEA5E9B-932C-43E2-9B70-034C713DD097%7d&file=2026%20Mars%20Snacking%20Senior%20Leaders%20Summit%20Summary%20Deck.pptx&action=default&mobileredirect=true&DefaultItemOpen=1"]]},
+
+      {g:1, id:"m1y", t:"Review the IMO Digital & Data Walking Deck", d:"How our team is organized and what we deliver.", time:"15 min",
+        links:[["Open the deck","https://team.effem.com/:p:/s/imodigitaldatacoreteam/IQCxq4hmprLzToSVYE_TvVTxAb_eFJlQTM-z5bWY96Y1sCg?e=vceVPo"]]},
+      {g:1, id:"m0c", t:"Bookmark imodigital.mars.com", d:"Visit imodigital.mars.com and bookmark it. It’s our public-facing marketing front door and it’s open to everyone.", time:"2 min",
+        links:[["Open imodigital.mars.com","https://imodigital.mars.com/"]]},
+      {g:1, id:"m0g", t:"Request access to the Core Team section", priv:1, d:"Work with Nicole Licciardi to get access. This is the heart of how our team works: where we update statuses, store working files, and collaborate.", time:"5 min",
+        note:"The Core Team section is private and access-only. Once you have access, use Core Team Login on imodigital.mars.com.",
+        links:[["Email Nicole","mailto:nicole.licciardi@effem.com?subject=Core%20Team%20access",true]]},
+      {g:1, id:"m0dl", t:"Add yourself to the “IMO Digital & Data - All” distribution list", d:"You are responsible for completing this in a timely way, so you’re included in team communications. If your team uses another distribution list, use the same form to add or modify yourself on those lists too. Work with your Line Manager to know which ones apply.", time:"5 min",
+        note:"Don’t wait for someone to add you. Associates who skip this step miss team communications.",
+        links:[["Open the request form",L_DL]]},
+      {g:1, id:"m0e", t:"Complete your Reflex template", fun:1, d:"Your one-slide introduction to the team: a word from your manager, plus your life, education, new challenge, hobbies, favorite product, and work experience. Work with your Line Manager to send the proper organizational announcements where necessary.", time:"20 min",
+        links:[["Open the Reflex template",REFLEX]]}
+    ]},
+  { id:"m2", label:"Your people", title:"Meet your people",
+    outcome:"I can confidently navigate the organization, understand key roles, and connect with the right people at the right time.",
+    team:true,
+    tasks:[
+      {id:"m2a", t:"Watch “Meet the Mars Snacking Leadership Team”", d:"A short video series introducing the Mars Snacking Leadership Team.", time:"20 min",
+        links:[["Watch the series","https://team.effem.com/sites/BetterTogether/Change%20Management%20Resources/Videos/Meet%20The%20Future%20MSLT"]]},
+      {id:"m2b", t:"Meet the IMO Digital & Data Leadership Team", d:"Put faces to names. The team is listed below.", time:"5 min",
+        links:[["Jump to the team ↓","#team",true]]},
+      {id:"m2d", t:"Find your Digital Co-Pilot", d:"Your go-to guide for your function.", time:"10 min",
+        links:[["Co-Pilot roster","https://team.effem.com/sites/MarsKellanovaIntegrationTeam/Shared%20Documents/01%20IMO%20Teams/07%20Tech%20Blueprint/2.%20General/3.%20TB%20Governance/Digital%20Co-Pilot%20Roster.xlsx"],
+               ["Resources by IDT function","https://team.effem.com/sites/MarsKellanovaIntegrationTeam/Shared%20Documents/02%20IDTs/01%20Functions/11%20Digital-IT/02%20General/02%20Tech%20Blueprint%20IDTs/01%20Tech%20Blueprint%20Program%20Level/Digital%20Co-Pilot%20-%20Resources%20by%20IDT%20Function.pptx"]]},
+      {id:"m2g", t:"Find anyone on the IMO and IDT roster", d:"The detailed roster shows who is who across IMO workstreams and Integration Design Teams, including sponsors, workstream leads, and PMOs.", time:"5 min",
+        links:[["Open the Integration Roster",L_ROSTER]]},
+      {id:"m2e", t:"Decode the acronyms", d:"Mars and Kellanova each speak their own alphabet soup. Bookmark both lists.", fun:1, time:"5 min",
+        links:[["Mars acronyms","https://team.effem.com/sites/imodigitaldatacoreteam/Shared%20Documents/01.%20Governance%20%26%20Operations/01.%20Onboarding/Mars%20Acronyms%20list%20-%20May%202024(query).csv"],
+               ["Kellanova acronyms","https://team.effem.com/sites/imodigitaldatacoreteam/Shared%20Documents/01.%20Governance%20%26%20Operations/01.%20Onboarding/Kellanova%20Acronym%20Glossary.pdf"]]},
+      {id:"m2f", t:"Book three coffee chats", d:"Pick Associates from different teams or regions for a virtual coffee.", fun:1, time:"15 min"}
+    ]},
+  { id:"m3", label:"How we work", title:"Learn how we work",
+    outcome:"I understand how we plan and govern work, I know the two governance processes I need to follow (iPLC and PMXi), and I know which forums and tools support them.",
+    groups:[
+      {eyebrow:"Part 1", title:"Governance at a glance", blurb:"Who decides what, and how decisions move up and down.",
+        src:"Based on the IMO Onboarding Guide (April 2026), which is confidential to the IMO. Please don’t forward it outside the team."},
+      {eyebrow:"Part 2", title:"Two governance processes to learn", viz:"two", blurb:"Everyone in IMO Digital & Data needs to know both. They do different jobs, so learn each one and when it applies."},
+      {eyebrow:"Process 1", title:"iPLC: the IMO’s project lifecycle", viz:"gates", blurb:"The Integration Project Life Cycle (iPLC) guides integration projects from idea to execution, so we deliver on time and in full with Associates in the business. It has 5 phases, 4 governance gates, and a set of required templates."},
+      {eyebrow:"Process 2", title:"PMXi: our Digital & Data process", viz:"pmxi", blurb:"PMXi is the Digital & Data process for any project that needs tech support, which is nearly everything we do. The PMXi Process Hub is your guide to every phase and gate."},
+      {eyebrow:"Part 3", title:"Forums and rhythm", viz:"cadence", blurb:"The regular meetings where integration work is aligned, escalated, and decided."},
+      {eyebrow:"Part 4", title:"Tools and key links", blurb:"Bookmark the ones you’ll use most."}
+    ],
+    tasks:[
+      {g:0, id:"m3g1", t:"Learn how integration governance is structured", d:"Three layers: program oversight and sponsorship, the iPLC management process with its gates, and workstream-level feeder meetings. Note the forums that matter for your work. For Digital & Data, the Tech Blueprint forums are the closest fit.", time:"10 min",
+        links:[["See it in the IMO Onboarding Deck",ONBOARD_DECK]]},
+      {g:0, id:"m3g2", t:"Know who decides what", d:"Decisions escalate upward. The Enterprise SteerCo approves recommendations with Enterprise implications. The MSLT approves recommendations that affect Snacking only, and recommends to the Enterprise SteerCo. Integration Leaders guide the overall integration and break ties. IMO workstream leads make recommendations and run deliverables. IDT sponsors are accountable for IDT recommendations and work with the workstream lead to clear roadblocks.", time:"10 min"},
+
+      {g:1, id:"m3two", t:"Know which process applies to your project", d:"iPLC is the IMO’s process for integration projects, and it is owned by the IMO. PMXi is our Digital & Data process for any project that needs tech support, which is nearly everything we do. Many projects will touch both. Not sure what applies to yours? Ask your PMO or your Line Manager.", time:"10 min"},
+      {g:2, id:"m3c", t:"Learn iPLC, the IMO’s project lifecycle", d:"Read the iPLC Guidebook. It covers the phases, the four gates, and the templates required for each.", time:"20 min",
+        note:"The Guidebook sits on a separate site from the rest of the IMO materials, so access may take an extra request. If the link doesn’t open for you, ask your PMO or Line Manager.",
+        links:[["Open the iPLC Guidebook",L_IPLC]]},
+      {g:2, id:"m3h", t:"Know when iPLC applies", d:"iPLC applies to integration projects that need material integration funding and/or have broad impact, such as touching more than one region or function, or involving a major technology or process change. Some work is out of scope, such as IT for IT. Any project that needs funding must complete the Initiate phase and Gate 1.", time:"10 min",
+        note:"The exact thresholds have been updated over time. Confirm the current criteria in the Guidebook or with your PMO before deciding.",
+        links:[["Open the iPLC Guidebook",L_IPLC]]},
+      {g:2, id:"m3i", t:"Know the three project roles", d:"Every iPLC project needs a Sponsor (usually the IDT sponsor), a Project Owner, and a Project PMO from the initiating function or region. The Owner is accountable for delivering outcomes on time and in full. The PMO guides the team through the gates, keeps the timeline and risks, and keeps myIMO up to date.", time:"5 min"},
+      {g:2, id:"m3j", t:"Request your gate dates early", d:"Email the IMO Team with your preferred Initiate Gate or Deployment Authority date as early as you can, so the agenda can be planned. Live meeting dates and pre-work deadlines are in the iPLC meeting calendar.", time:"5 min",
+        links:[["Email the IMO Team","mailto:IMOTeam@effem.com?subject=iPLC%20gate%20date%20request",true],["Open the iPLC meeting calendar",L_IPLCCAL]]},
+
+      {g:3, id:"pm1", t:"Explore the PMXi Process Hub", d:"Your central guide for delivering integration projects through the end-to-end PMXi lifecycle and governance framework. It has step-by-step process and gate guidance, training videos, quick reference guides (QRGs), and key contacts for enabling teams.", time:"15 min",
+        links:[["Open the PMXi Process Hub",L_PMXI_HOME],["PMXi overview",L_PMXI_OV]]},
+      {g:3, id:"pm2", t:"Learn the PMXi phases and gates", d:"Work through the process guidance for each phase and gate, including the training videos and quick reference guides. On the hub homepage, click any phase or gate for its detailed guidance.", time:"30 min",
+        links:[["Open the process guidance",L_PMXI_PG]]},
+      {g:3, id:"pm3", t:"Meet the D&D enabling teams", d:"The supporting teams you may need to engage with throughout the PMXi lifecycle.", time:"10 min",
+        links:[["See the D&D enabling teams",L_PMXI_ET]]},
+      {g:3, id:"pm4", t:"Make sure you can open the PMXi hub", d:"The hub is part of the Digital & Data IDT. Some of its links point to content on the Mars Snacking IMO SharePoint, so you may need access there too.", time:"5 min",
+        note:"Hub access issues: contact Dave Watson. IMO SharePoint access: email the Central IMO Team.",
+        links:[["Email Dave Watson","mailto:dave.watson@effem.com?subject=PMXi%20Process%20Hub%20access",true],["Email the Central IMO Team","mailto:imoteam@effem.com?subject=IMO%20SharePoint%20access",true]]},
+
+      {g:4, id:"m3k", t:"Learn the meeting cadence", d:"Governance forums, IMO 1:1s, the weekly PMO huddle, WSL/PMO meetings, and the iPLC governance meetings each have their own rhythm. See the table above. Deliverables are requested by IMO workstream leads, shared in the PMO huddle, and detailed in the Upcoming Deliverables pack.", time:"10 min",
+        links:[["Open Upcoming Deliverables",L_DELIV]]},
+      {g:4, id:"m3l", t:"See what an IMO 1:1 looks like", d:"Before: the IDT/IMO PMO fills in the 1:1 template with the latest status and makes sure myIMO is current. During: the IDT shares priority sub-workstream updates, focusing on delayed or at-risk projects and help needed, while the IMO pulls up the myIMO dashboard. After: the IMO sends consolidated actions to attendees.", time:"5 min",
+        links:[["Team 1:1 templates",L_1X1],["Past PMO huddle decks",L_PMO],["Past WSL / PMO decks",L_WSL]]},
+
+      {g:5, id:"m3a", t:"Log in to myIMO", d:"The single source of truth for project progress, RAID items (risks, actions, issues, decisions), and interdependencies across workstreams. PMOs own myIMO for their workstream and can ask Project Owners or SMEs to update it.", time:"5 min",
+        links:[["Open myIMO","https://www.myimo.com/client/dashboard"],["IMO team home",L_MYIMO]]},
+      {g:5, id:"m3b", t:"Open the ServiceNow dashboard", d:"See how work and requests are tracked.", time:"5 min",
+        links:[["Open ServiceNow","https://marsprod.service-now.com/$dashboards.do?sysparm_dashboard=7e26966597a9ea146162f5fce053af8b"]]},
+      {g:5, id:"m3m", t:"Bookmark the IMO key links", d:"The links the IMO team uses most, collected in one place.", time:"5 min",
+        note:"Most of these live on the IMO-owned Mars Kellanova Integration SharePoint Site, so the same access caveats apply. The PMXi Process Hub is ours.",
+        links:[["PMXi Process Hub",L_PMXI_HOME],["iPLC Guidebook",L_IPLC],["Deliverables",L_DELIV],["myIMO",L_MYIMO],["Past PMO huddle decks",L_PMO],["Team 1:1 templates",L_1X1],["Past WSL / PMO decks",L_WSL],["Integration roster",L_ROSTER],["Helpful links repository",L_HELPFUL]]},
+      {g:5, id:"m3d", t:"Learn about Mars XTEND", d:"Our contingent workforce solution for sourcing, hiring, and managing contractors with our supplier network.", time:"5 min"}
+    ]},
+  { id:"m4", label:"Make it yours", title:"Make it yours",
+    outcome:"I’m set up, I look and feel like part of Mars Snacking, and I know where to keep learning.",
+    tasks:[
+      {id:"m4a", t:"Update your profile photo", d:"A smiling face goes a long way in a remote, global team. Update it in Outlook and Teams.", fun:1, time:"2 min"},
+      {id:"m4b", t:"Generate your Mars Snacking email signature", d:"Quick, polished, on brand.", fun:1, time:"3 min",
+        links:[["Open the signature generator","http://signature.mars/"]]},
+      {id:"m4c", t:"Customize your Teams background", d:"Pick a Mars Snacking background for your next video call.", fun:1, time:"3 min",
+        links:[["Visual Identity library","https://team.effem.com/sites/BetterTogether/Change%20Management%20Resources/Visuals/Mars%20Snacking%20Visual%20Identity"]]},
+      {id:"m4d", t:"Add your pronouns and name pronunciation", d:"Optional, and a thoughtful way to help Associates connect with you.", fun:1, time:"2 min"},
+      {id:"m4e", t:"Set your working hours and time zone", d:"With Associates across regions, this saves a lot of back-and-forth.", time:"2 min"},
+      {id:"m4f", t:"Grab the Mars Snacking PowerPoint template", d:"Save one where you can find it.", time:"2 min",
+        links:[["Visual Identity library","https://team.effem.com/sites/BetterTogether/Change%20Management%20Resources/Visuals/Mars%20Snacking%20Visual%20Identity"]]},
+      {id:"m4g", t:"Pick your first course in the Learning Hub", d:"Find one thing you’re curious about and add it to your calendar.", time:"10 min",
+        links:[["Open the Learning Hub",LEARNING]]}
+    ]},
+  { id:"m5", label:"Good to know", optional:true, title:"Good to know",
+    outcome:"I know where to find the tools, policies, and training I’ll likely need down the road, so I’m not starting from scratch when the moment comes.",
+    intro:"None of this is required to get started, and it doesn’t count toward your onboarding progress. Bookmark what looks useful and come back when you need it. Drawn from the Enterprise Technologies Delivery Training Academy, so some items will matter more depending on your role.",
+    groups:[
+      {eyebrow:"Later on", title:"Money and contractors", blurb:"For when a project needs a PO, a SOW, or outside help."},
+      {eyebrow:"Later on", title:"Policies and support", blurb:"The rules of the road, and who to call when something breaks."},
+      {eyebrow:"Later on", title:"Your everyday toolkit", blurb:"Handy places to learn, build, and look things up."}
+    ],
+    tasks:[
+
+      {g:0, id:"n6", t:"Get SOWs and POs approved faster", d:"A guide to the information, keywords, and descriptions approvers need to see in ServiceNow and Ariba, plus the required levels of approval for Statements of Work by financial value.", time:"10 min",
+        links:[["SOW & PO approval guidance",T+"/:p:/r/sites/MGSTechnologiesDelivery2/_layouts/15/Doc.aspx?sourcedoc=%7b2BF08CDC-AA42-443B-BC69-C1B0A2756176%7d&file=SOW%20Contracts%20-%20Content%20Needed%20to%20Expedite%20Approvals.pptx&action=default&mobileredirect=true"],["SOW approval levels of authority",T+"/:x:/r/sites/ProjectManagement-GovernanceApprovalLimits/_layouts/15/Doc.aspx?sourcedoc=%7b3F879D70-9106-4F39-AC38-D6DA337DBBF4%7d&file=SOW%20Approval%20Levels%20of%20Authority.xlsx&action=default&mobileredirect=true"]]},
+      {g:0, id:"n7", t:"Ariba and FOCUS", d:"Ariba is where you raise purchase orders and procure third-party vendor services. FOCUS handles project funding, Internal Order master data, and allocation percentages.", time:"5 min",
+        links:[["Ariba","https://s1.stc.ariba.com/gb/?realm=mars-child&locale=en"],["Ariba tip sheet",T+"/:p:/r/sites/MGSTechnologiesDelivery2/_layouts/15/Doc.aspx?sourcedoc=%7bDED0108B-4CD2-4398-A115-53B2BC24465A%7d&file=Ariba-Purchase-Order-Tip-Sheet.pptx&action=default&mobileredirect=true"],["FOCUS","https://focus.mars/"]]},
+      {g:0, id:"n8", t:"Project finance basics", d:"A one-page deck on the differences between OpEx, CapEx, and SaaS expenses and how to classify a project as BAU or Transformational. Finance Foundations is an internal training series on financial statements, KPIs, and key analysis tools.", time:"20 min",
+        links:[["PM’s guide to financial compliance",T+"/:p:/r/sites/MGSTechnologiesDelivery2/_layouts/15/Doc.aspx?sourcedoc=%7bFE0EAD2B-2471-4B40-804F-181DDC69944A%7d&file=Financial%20Project%20Management%20Deck%20%28One%20Pagers%29.pptx&action=default&mobileredirect=true"],["Finance Foundations","https://mars.edcast.com/pathways/finance-foundations-essential-description"]]},
+      {g:0, id:"n9", t:"Beeline contractor management", d:"The system of record for sourcing external talent, managing contractor SOWs, and tracking timecards. It’s the tool behind Mars XTEND.", time:"10 min",
+        links:[["Open the Beeline portal",T+"/sites/marsXTEND"],["Log in to Beeline","https://beeline.mars.com/"],["Associate training",T+"/sites/marsXTEND/Xtend/Forms/AllItems.aspx?id=/sites/marsXTEND/Xtend/Resource%20Tracking/RT%20Training/English"]]},
+
+      {g:1, id:"n17", t:"Travel & Expense Policy", d:"The Mars Global Travel & Expenses Policy (January 2026). Handy to know before your first trip or expense report, so you book and claim the right way from the start.", time:"10 min",
+        links:[["Open the policy (PDF)","https://marsunify.service-now.com/$viewer.do?sysparm_stack=no&sysparm_sys_id=9e2367a1471ebe54ac37ae94236d4313"]]},
+      {g:1, id:"n10", t:"Read the Responsible AI Policy", d:"Guidelines to help you navigate the legal, ethical, and security risks of using generative and agentic AI safely at Mars.", time:"10 min",
+        links:[["Open the policy",T+"/sites/responsibleAI/SitePages/Responsible%20AI%20Policy.aspx"]]},
+      {g:1, id:"n11", t:"Know where to get IT help", d:"Raise a ServiceNow ticket, find Help Desk contacts, or browse the IT help video library. AI Marta, the IT chatbot, lives in Teams, so look for the logo.", time:"5 min",
+        links:[["Raise a ServiceNow ticket","https://marsprod.service-now.com/sp"],["Help Desk contacts","https://marsprod.service-now.com/sp?id=contact_sp"],["IT help videos","https://quickhelp.com/mars/#/home/assignedContent"],["Meet AI Marta","https://my.mars.com/InternalNews/12336631/meet-your-new-favorite-coworker-marta"]]},
+      {g:1, id:"n12", t:"Security policies and reporting fraud or theft", d:"Review the Mars Information Security policies. If you ever see fraud or theft, R25 is the formal channel for Associates to report it promptly.", time:"5 min",
+        links:[["Information Security policies",T+"/sites/informationsecurity"],["Report an R25 incident","https://marsprod.service-now.com/r25?id=r25_home"]]},
+
+      {g:2, id:"n13", t:"Mars AI tools and training", d:"Associates and contractors can use Microsoft Copilot directly in Teams. Associates can also use NEO AI by Gemini. AI Training For You is a flexible learning path for working smarter with AI.", fun:1, time:"10 min",
+        links:[["Microsoft Copilot","https://m365.cloud.microsoft/chat"],["AI Training For You",T+"/sites/MarsUGlobalLearningDirectory/SitePages/AI-for-You-From-Learning-to-Impact.aspx"]]},
+      {g:2, id:"n14", t:"Digital Workplace Hub", d:"Your one-stop guide to accessing and setting up Microsoft 365, Teams, and the standard collaboration and visualization tools across Mars.", time:"5 min",
+        links:[["Open the hub",T+"/sites/dwhub"],["Collaboration tools & training",T+"/sites/dwhub/SitePages/Mars-Collaboration-Tools.aspx"]]},
+      {g:2, id:"n15", t:"SharePoint Hub", d:"The starting point for building and managing SharePoint sites. Request a new site, find training, review use cases, or book a “Doctor Session” for expert help.", time:"5 min",
+        links:[["Open the hub",T+"/sites/SharePointHub"],["Request a new site",T+"/sites/SharePointHub/SitePages/Request-a-new-SharePoint-site.aspx"]]},
+      {g:2, id:"n16", t:"Mars reference directories", d:"Handy lookups for when you need to find your way around Mars: the vocabulary and acronym directory, a list of Mars sites with three-letter codes, org charts in Workday, and how to turn an org chart into an email list.", time:"5 min",
+        links:[["Vocabulary & acronym directory",T+"/sites/mix/Lists/Vocabulary/AllItems.aspx"],["Mars sites list (2021 version)",T+"/:x:/r/sites/RDFENetwork/_layouts/15/Doc.aspx?sourcedoc=%7bD2DD4ECE-2FDF-413B-8ABE-5A2581E6A335%7d&file=2021%2009%20-%20Mars%20Sites%20-%20Scope%20And%20Allocation.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"],["Mars org charts in Workday","https://wd3.myworkday.com/mars/d/task/2998$33773.htmld"],["Org chart to email list how-to",T+"/:w:/r/sites/MGSTechnologiesDelivery2/Shared%20Documents/How%20to%20Create%20Org%20Chart%20Distribution%20List%20from%20Workday.docx?d=w1a3e0aff52cf4799ad141e1a9e382390&csf=1&web=1&e=7rq8sG"]]}
+    ]}
+];
+
+/* Mars addresses verified in the directory, except Parri Gignac (only a Kellanova address found). */
+const LEADERS = [
+  ["Thiago Veiga","Sr Vice President, IMO Tech Lead","thiago.veiga@effem.com"],
+  ["Deema AlGhanim","Global Director, E2E P&O Data, Enterprise Data Literacy & Change","deema.alghanim@effem.com"],
+  ["Nicole Licciardi","Sr. Director, IMO Tech Change Lead","nicole.licciardi@effem.com"],
+  ["John Nishimura","Sr Director, IMO Tech Program Operations Lead","john.nishimura@effem.com"],
+  ["Taylor Malooly","Sr Director, IMO Tech Global Functions Integration Lead","taylor.malooly@effem.com"],
+  ["Caroline Oliveira Almeida","Sr Director, Value Leadership Lead - Digital Technologies","caroline.oliveira@effem.com"],
+  ["Reinu Mann","Senior Director, Digital Delivery Model Lead","reinu.mann@effem.com"],
+  ["Jorge Sakaguchi","Sr Director, IMO Tech Regions PMO Integration Lead","jorge.sakaguchi@effem.com"],
+  ["Chris Wong","Enterprise Architect IMO Tech Integration Lead","chris.wong@effem.com"],
+  ["Parri Gignac","IMO CTO Program Lead","Parri.Gignac@kellanova.com"]   // TODO: swap to Mars address when available
+];
+
+/* =========================================================
+   GOVERNANCE VISUALS
+   ========================================================= */
+const VIZ = {
+  two: () => `
+    <div class="viz">
+      <div class="two">
+        <div class="proc"><div class="t">Process 1</div><h4>iPLC</h4>
+          <p>The Integration Project Life Cycle. Guides integration projects from idea to execution through 4 governance gates.</p>
+          <div class="who">Owned by the IMO</div></div>
+        <div class="proc mine"><div class="t">Process 2</div><h4>PMXi</h4>
+          <p>Our Digital &amp; Data process for any project that needs tech support, which is nearly everything we do.</p>
+          <div class="who">Owned by Digital &amp; Data</div></div>
+      </div>
+    </div>`,
+  pmxi: () => `
+    <div class="viz">
+      <div class="lab">Phases</div>
+      <div class="chips">
+        <a class="chip" href="${PMXI}PMXi%20Demand%20Management.aspx" target="_blank" rel="noopener">Demand Management ↗</a>
+        <a class="chip" href="${PMXI}PMXi%20Activation.aspx" target="_blank" rel="noopener">Activation ↗</a>
+        <a class="chip" href="${PMXI}PMXi%20Concept%20%26%20Initiation.aspx" target="_blank" rel="noopener">Concept &amp; Initiation ↗</a>
+        <a class="chip" href="${PMXI}PMXi%20Execution.aspx" target="_blank" rel="noopener">Execution ↗</a>
+        <a class="chip" href="${PMXI}PMXi%20Close.aspx" target="_blank" rel="noopener">Close ↗</a>
+      </div>
+      <div class="lab">Gates</div>
+      <div class="chips">
+        <a class="chip b" href="${PMXI}PMXi%20Feasibility%20Gate.aspx" target="_blank" rel="noopener">Feasibility Gate ↗</a>
+        <a class="chip b" href="${PMXI}PMXi%20Governance%20Gate.aspx" target="_blank" rel="noopener">Governance Gate ↗</a>
+        <a class="chip b" href="${PMXI}PMXi%20Go-Live%20Gate.aspx" target="_blank" rel="noopener">Go-Live Gate ↗</a>
+        <a class="chip b" href="${PMXI}PMXi%20Close%20Gate.aspx" target="_blank" rel="noopener">Close Gate ↗</a>
+      </div>
+      <p class="esc">Delivery includes iterative release cycles. Open any phase or gate for detailed guidance.</p>
+    </div>`,
+  cadence: () => `
+    <div class="viz">
+      <table class="tbl">
+        <thead><tr><th>Forum</th><th>Purpose</th><th>Cadence</th></tr></thead>
+        <tbody>
+          <tr><td>Governance forums</td><td>Communicate progress and approve the path forward for integration initiatives</td><td>Monthly Enterprise SteerCo; monthly MSLT hub weeks</td></tr>
+          <tr><td>IMO 1:1s</td><td>Share progress across priority initiatives and address escalations</td><td>Tech Blueprint weekly; Data &amp; Analytics bi-weekly; other teams bi-weekly or monthly</td></tr>
+          <tr><td>PMO huddle</td><td>Tactical guidance on upcoming deliverables, and answers to questions</td><td>Weekly</td></tr>
+          <tr><td>WSL / PMO meetings</td><td>Broad messages, shared learnings, and visibility into upcoming milestones</td><td>Bi-weekly</td></tr>
+          <tr><td>iPLC governance</td><td>Initiate Gate approvals and funding; S2 business case reviews; Deployment Authority readiness decisions</td><td>Initiate Gate and S2 reviews bi-weekly; Deployment Authority periodic</td></tr>
+          <tr><td>Live forums</td><td>Workshop interdependencies and align on critical areas</td><td>As needed</td></tr>
+        </tbody>
+      </table>
+    </div>`
+};
+
+/* =========================================================
+   STORAGE: localStorage, then cookie, then memory. Safe in
+   sandboxed previews where storage is blocked.
+   ========================================================= */
+const KEY="imo-dd-onboarding-v3";   /* same key as v3-v16 so existing progress carries over */
+let mem=null;
+const store={
+  read(){
+    try{const v=localStorage.getItem(KEY); if(v) return JSON.parse(v);}catch(e){}
+    try{const m=document.cookie.split("; ").find(c=>c.startsWith(KEY+"=")); if(m) return JSON.parse(decodeURIComponent(m.split("=")[1]));}catch(e){}
+    return mem||{};
+  },
+  write(o){
+    mem=o; const s=JSON.stringify(o); let ok=false;
+    try{localStorage.setItem(KEY,s); ok=localStorage.getItem(KEY)===s;}catch(e){}
+    if(!ok){try{ if(s.length<3500){document.cookie=KEY+"="+encodeURIComponent(s)+"; max-age="+(60*60*24*365)+"; path=/; SameSite=Lax"; ok=document.cookie.indexOf(KEY+"=")>-1;} }catch(e){}}
+    const n=document.getElementById("saveNote");
+    if(n) n.textContent= ok ? "💾 Progress is saved in this browser" : "⚠️ Progress can’t be saved in this view. Open the page in your browser to keep it.";
+  }
+};
+let state=store.read();
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const isDone=id=>!!state[id];
+const stepDone=s=>s.tasks.filter(t=>isDone(t.id)).length;
+const COLORS=["#0000A0","#009EEA","#F60B45"];
+
+let cur = STEPS.findIndex(s=>s.id===state._tab);
+if(cur<0) cur=STEPS.findIndex(s=>!s.optional && stepDone(s)<s.tasks.length);
+if(cur<0) cur=0;
+const h=(location.hash||"").match(/^#step-(\d)$/); if(h && +h[1]>=1 && +h[1]<=STEPS.length) cur=+h[1]-1;
+
+function renderTabs(){
+  $("#tabs").innerHTML=STEPS.map((s,i)=>`
+    <button class="tab ${stepDone(s)===s.tasks.length?"done":""}" role="tab" aria-selected="${i===cur}" data-i="${i}">
+      <span class="n">${stepDone(s)===s.tasks.length?"✓":i+1}</span>
+      <span><b>${s.label}</b><small>${s.optional?"Optional · "+stepDone(s)+"/"+s.tasks.length:stepDone(s)+" of "+s.tasks.length}</small></span>
+    </button>`).join("");
+}
+
+function rowHTML(t){
+  return `
+      <div class="row ${isDone(t.id)?"checked":""}" data-t="${t.id}">
+        <input type="checkbox" id="c-${t.id}" ${isDone(t.id)?"checked":""}>
+        <div>
+          <label for="c-${t.id}">${esc(t.t)}</label>${t.fun?'<span class="pill fun">Quick win</span>':''}${t.priv?'<span class="pill priv">Private access</span>':''}${t.legacy?'<span class="pill legacy">Legacy</span>':''}${t.todo?'<span class="pill todo">Link coming soon</span>':''}
+          <div class="d">${esc(t.d)}</div>
+          ${t.note?`<div class="note">${esc(t.note)}</div>`:""}
+          ${t.links?`<div class="links">${t.links.map(l=>`<a href="${l[1]}" ${l[2]?"":'target="_blank" rel="noopener"'}>${esc(l[0])}${l[2]?"":" ↗"}</a>`).join("")}</div>`:""}
+        </div>
+        <span class="time">${t.time||""}</span>
+      </div>`;
+}
+
+function renderPanel(){
+  const s=STEPS[cur];
+  const person=([n,r,e])=>`<a class="person" href="mailto:${e}"><span class="av" style="background:${COLORS[n.length%3]}">${n.split(" ").map(x=>x[0]).slice(0,2).join("")}</span><span><b>${esc(n)}</b><span class="role">${esc(r)}</span></span></a>`;
+  let body="", lastG=null;
+  s.tasks.forEach(t=>{
+    if(s.groups && t.g!==lastG){
+      const g=s.groups[t.g]; lastG=t.g;
+      body+=`<div class="grp"><span class="eyebrow">${g.eyebrow}</span><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p>${g.src?`<p class="src">${esc(g.src)}</p>`:""}</div>`;
+      if(g.viz && VIZ[g.viz]) body+=VIZ[g.viz]();
+    }
+    body+=rowHTML(t);
+  });
+  $("#panel").innerHTML=`
+    <div class="panel-head"><h2>${cur+1}. ${s.title}</h2><p><b>By the end:</b> ${esc(s.outcome)}</p>${s.intro?`<p class="intro">${esc(s.intro)}</p>`:""}</div>
+    <div class="list">${body}</div>
+    ${s.team?`<div class="team" id="team"><h3>IMO Digital &amp; Data Leadership Team</h3><div class="people">${LEADERS.map(person).join("")}</div></div>`:""}
+    <div class="nav">
+      <button class="btn" id="back" ${cur===0?"hidden":""}>← Back</button>
+      ${cur<STEPS.length-1
+        ? `<button class="btn primary" id="next">Next: ${STEPS[cur+1].label} →</button>`
+        : `<a class="btn primary" id="next" href="#academies">Go to Role Academies ↓</a>`}
+    </div>`;
+  refresh();
+}
+
+let last=null;
+function refresh(){
+  let total=0,done=0; STEPS.forEach(s=>{ if(s.optional) return; total+=s.tasks.length;done+=stepDone(s);});
+  const p=Math.round(done/total*100);
+  $("#bar").style.width=p+"%"; $("#pct").textContent=p+"% complete";
+  renderTabs();
+  const s=STEPS[cur], nx=$("#next"); if(nx) nx.classList.toggle("ready", stepDone(s)===s.tasks.length);
+  if(last!==null && p===100 && last!==100){toast("You finished onboarding! Time to pick your Academy ↓"); confetti();}
+  last=p;
+}
+
+function go(i){ cur=i; state._tab=STEPS[i].id; store.write(state); renderPanel(); window.scrollTo({top:$("#tabs").offsetTop-24,behavior:"smooth"}); }
+
+document.addEventListener("click",e=>{
+  const tab=e.target.closest(".tab"); if(tab){ go(+tab.dataset.i); return; }
+  if(e.target.id==="next" && e.target.tagName==="BUTTON"){ go(cur+1); return; }
+  if(e.target.id==="back"){ go(cur-1); return; }
+  const jump=e.target.closest('a[href="#team"]'); if(jump){ e.preventDefault(); $("#team").scrollIntoView({behavior:"smooth"}); }
+});
+document.addEventListener("change",e=>{
+  const row=e.target.closest(".row"); if(!row) return;
+  const id=row.dataset.t;
+  if(e.target.checked) state[id]=true; else delete state[id];
+  row.classList.toggle("checked",e.target.checked);
+  store.write(state);
+  const s=STEPS[cur];
+  if(e.target.checked && stepDone(s)===s.tasks.length && cur<STEPS.length-1) toast("Step "+(cur+1)+" complete. Nice work!");
+  refresh();
+});
+$("#reset").addEventListener("click",()=>{
+  if(confirm("Reset all of your onboarding progress on this browser?")){ state={}; cur=0; store.write(state); renderPanel(); toast("Progress reset"); }
+});
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+function confetti(){
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for(let i=0;i<60;i++){const c=document.createElement("i");c.className="confetti";
+    c.style.left=Math.random()*100+"vw";c.style.background=["#0000A0","#009EEA","#F60B45","#FF8B00","#BFBFF1"][i%5];
+    c.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3500);}
+}
+
+renderPanel();
+store.write(state);
+</script>
+</body>
+</html>
